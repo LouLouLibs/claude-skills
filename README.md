@@ -14,6 +14,8 @@
 | `dtset` | [dt-cli-tools](https://github.com/LouLouLibs/dt-cli-tools) (alpha build) | Edit cells in Excel (.xlsx/.xlsm) files |
 | `nclq` | [nclq](https://github.com/LouLouLibs/nclq) | Query Nickel (.ncl) files |
 | `bazerdata` | [BazerData.jl](https://github.com/LouLouLibs/BazerData.jl) | Stata-style work on Julia DataFrames: tabulate, xtile, winsorize, panel gaps, lags |
+| `financeroutines` | [FinanceRoutines.jl](https://github.com/LouLouLibs/FinanceRoutines.jl) | CRSP, Compustat and Fama-French data in Julia: WRDS imports, delisting returns, links, portfolios, betas, event studies |
+| `financeroutines-yields` | [FinanceRoutines.jl](https://github.com/LouLouLibs/FinanceRoutines.jl) | Treasury yield curves (GSW), bond returns and yields to maturity in Julia |
 | `wrds-download` | [wrds-download](https://github.com/LouLouLibs/wrds-download) | Download WRDS data (Go) |
 | `wrds-download-py` | [wrds-download](https://github.com/LouLouLibs/wrds-download) | Download WRDS data (Python/uv) |
 | `hathitrust-lookup` | `ht-lookup` (OCaml; binaries on [releases](https://github.com/LouLouLibs/claude-skills/releases)) | Look up HathiTrust records by identifier (OCLC/LCCN/ISBN/ISSN/htid/record no.) |
