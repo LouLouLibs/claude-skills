@@ -35,7 +35,9 @@ echo "ok 2 - self-contained"
 # --- 3. H1 became the page title; sections are numbered ----------------------
 grep -q '<title>PR #42 — Replace ad-hoc CSV parser with' "$OUT" || fail "H1 not promoted to <title>"
 grep -q 'class="header-section-number">1</span> TL;DR' "$OUT" || fail "sections not numbered"
-echo "ok 3 - title + numbered sections"
+grep -q 'name="generator" content="pandoc [^"]* · pr-walkthrough"' "$OUT" || fail "generator meta lost pr-walkthrough label"
+grep -q '<span class="kicker">walkthrough</span>' "$OUT" || fail "top bar kicker is not walkthrough"
+echo "ok 3 - title + numbered sections + default labels"
 
 # --- 4. contents box lists sections and subsections --------------------------
 grep -q 'id="TOC"' "$OUT" || fail "no table of contents"
@@ -68,5 +70,14 @@ printf '## Section\n\n```bash\n# BEFORE\necho hi\n```\n' > "$TMP/fence.md"
 "$SKILL/render-walkthrough.sh" "$TMP/fence.md" >/dev/null
 grep -q '<title>fence</title>' "$TMP/fence.html" || fail "fenced # comment was taken for a heading"
 echo "ok 8 - fenced comment is not a heading"
+
+# --- 9. works where grep and awk are missing (minimal sandboxes) -------------
+mkdir "$TMP/bin"
+for t in bash env dirname basename pandoc; do ln -s "$(command -v "$t")" "$TMP/bin/$t"; done
+cp "$HERE/fixture.md" "$TMP/minimal.md"
+ERR=$(PATH="$TMP/bin" "$SKILL/render-walkthrough.sh" "$TMP/minimal.md" 2>&1 >/dev/null)
+[ -z "$ERR" ] || fail "errors without grep/awk: $ERR"
+grep -q '<title>PR #42 — ' "$TMP/minimal.html" || fail "title lost without grep/awk"
+echo "ok 9 - no grep or awk needed"
 
 echo "all ok"
