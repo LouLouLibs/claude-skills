@@ -49,8 +49,8 @@ Before rendering in an unfamiliar repo, look at its newest `.html`
 4. **Footnotes `[^slug]`** for evidence, provenance, asides — they render in the margin.
 5. Tables, code fences, task lists, blockquotes and emoji (🔍 ✅ ⚠️) cover every
    need — zero raw HTML, zero CSS classes.
-6. `$…$` is parsed as TeX math (rendered as MathML). A lone `$5` is safe; escape as
-   `\$` when two dollar signs could pair up on one line.
+6. `$` is a literal dollar by default. Pass `--math` for a doc with TeX math (`$…$`
+   becomes MathML); there, escape a plain dollar as `\$`.
 
 ## Verify self-contained
 

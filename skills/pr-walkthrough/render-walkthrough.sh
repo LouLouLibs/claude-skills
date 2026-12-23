@@ -53,8 +53,9 @@ for f in "$css" "$template"; do
 done
 
 # pandoc 3.7+ renamed --highlight-style to --syntax-highlighting and warns on
-# the old spelling; older releases only know the old one.
-if pandoc --help 2>/dev/null | grep -q -- '--syntax-highlighting'; then
+# the old spelling; older releases only know the old one. (Plain bash here and
+# below: some sandboxes have no grep or awk.)
+if [[ "$(pandoc --help 2>/dev/null)" == *--syntax-highlighting* ]]; then
   highlight=(--syntax-highlighting=pygments)
 else
   highlight=(--highlight-style=pygments)
@@ -63,9 +64,17 @@ fi
 # A doc without a leading H1 has no title; fall back to the filename so
 # pandoc doesn't warn and the browser tab isn't blank. A "# comment" inside a
 # code fence is not a heading, so fenced blocks are skipped.
+has_h1=0 fence=0
+while IFS= read -r line || [[ -n "$line" ]]; do
+  if [[ "$line" == '```'* ]]; then
+    fence=$((1 - fence))
+  elif [[ $fence -eq 0 && "$line" == '# '* ]]; then
+    has_h1=1
+    break
+  fi
+done < "$src"
 meta=()
-awk '/^```/ { fence = !fence; next }  !fence && /^# / { found = 1 }  END { exit !found }' "$src" \
-  || meta=(--metadata "pagetitle=$(basename "$src" .md)")
+[[ $has_h1 -eq 1 ]] || meta=(--metadata "pagetitle=$(basename "$src" .md)")
 
 from="gfm-tex_math_dollars"
 mathflags=()

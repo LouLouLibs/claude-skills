@@ -71,4 +71,13 @@ printf '## Section\n\n```bash\n# BEFORE\necho hi\n```\n' > "$TMP/fence.md"
 grep -q '<title>fence</title>' "$TMP/fence.html" || fail "fenced # comment was taken for a heading"
 echo "ok 8 - fenced comment is not a heading"
 
+# --- 9. works where grep and awk are missing (minimal sandboxes) -------------
+mkdir "$TMP/bin"
+for t in bash env dirname basename pandoc; do ln -s "$(command -v "$t")" "$TMP/bin/$t"; done
+cp "$HERE/fixture.md" "$TMP/minimal.md"
+ERR=$(PATH="$TMP/bin" "$SKILL/render-walkthrough.sh" "$TMP/minimal.md" 2>&1 >/dev/null)
+[ -z "$ERR" ] || fail "errors without grep/awk: $ERR"
+grep -q '<title>PR #42 — ' "$TMP/minimal.html" || fail "title lost without grep/awk"
+echo "ok 9 - no grep or awk needed"
+
 echo "all ok"
